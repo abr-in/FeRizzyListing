@@ -1,103 +1,206 @@
-import Image from "next/image";
+'use client';
+
+import React, { useState } from 'react';
+import { Box, Container, Typography } from '@mui/material';
+import NavBar from '../components/NavBar';
+import HeroSection from '../components/HeroSection';
+import FilterBar from '../components/FilterBar';
+import PropertyCard from '../components/PropertyCard';
+
+// Sample property data
+const sampleProperties = [
+  {
+    id: '1',
+    title: 'Luxury 2BHK Apartment in Bandra West',
+    price: 45000,
+    location: 'Bandra West, Mumbai',
+    area: '850 sq ft',
+    bhk: '2 BHK',
+    bathrooms: 2,
+    furnishing: 'Fully Furnished',
+    images: ['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400'],
+    amenities: ['Parking', 'Gym', 'Security', 'Wifi', 'Swimming Pool'],
+    availability: 'Immediate',
+    owner: {
+      name: 'Rajesh Kumar',
+      verified: true
+    },
+    isLiked: false
+  },
+  {
+    id: '2',
+    title: 'Spacious 3BHK Villa in Koramangala',
+    price: 35000,
+    location: 'Koramangala, Bangalore',
+    area: '1200 sq ft',
+    bhk: '3 BHK',
+    bathrooms: 3,
+    furnishing: 'Semi Furnished',
+    images: ['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400'],
+    amenities: ['Parking', 'Garden', 'Security', 'Power Backup'],
+    availability: 'Within 15 days',
+    owner: {
+      name: 'Priya Sharma',
+      verified: true
+    },
+    isLiked: true
+  },
+  {
+    id: '3',
+    title: 'Modern 1BHK Studio in Gurgaon',
+    price: 25000,
+    location: 'Cyber City, Gurgaon',
+    area: '600 sq ft',
+    bhk: '1 BHK',
+    bathrooms: 1,
+    furnishing: 'Fully Furnished',
+    images: ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400'],
+    amenities: ['Parking', 'Gym', 'Wifi', 'Lift'],
+    availability: 'Immediate',
+    owner: {
+      name: 'Amit Singh',
+      verified: false
+    },
+    isLiked: false
+  },
+  {
+    id: '4',
+    title: 'Elegant 2BHK Flat in Andheri East',
+    price: 38000,
+    location: 'Andheri East, Mumbai',
+    area: '750 sq ft',
+    bhk: '2 BHK',
+    bathrooms: 2,
+    furnishing: 'Semi Furnished',
+    images: ['https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400'],
+    amenities: ['Security', 'Lift', 'Power Backup', 'Maintenance Staff'],
+    availability: 'Within 30 days',
+    owner: {
+      name: 'Sneha Patel',
+      verified: true
+    },
+    isLiked: false
+  },
+  {
+    id: '5',
+    title: 'Cozy 1RK in Powai with Lake View',
+    price: 18000,
+    location: 'Powai, Mumbai',
+    area: '400 sq ft',
+    bhk: '1 RK',
+    bathrooms: 1,
+    furnishing: 'Unfurnished',
+    images: ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400'],
+    amenities: ['Security', 'Parking', 'Garden'],
+    availability: 'Immediate',
+    owner: {
+      name: 'Vikram Mehta',
+      verified: true
+    },
+    isLiked: false
+  },
+  {
+    id: '6',
+    title: 'Premium 4BHK Penthouse in Whitefield',
+    price: 65000,
+    location: 'Whitefield, Bangalore',
+    area: '1800 sq ft',
+    bhk: '4 BHK',
+    bathrooms: 4,
+    furnishing: 'Fully Furnished',
+    images: ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400'],
+    amenities: ['Parking', 'Gym', 'Swimming Pool', 'Security', 'Club House', 'Lift'],
+    availability: 'Within 15 days',
+    owner: {
+      name: 'Arjun Reddy',
+      verified: true
+    },
+    isLiked: true
+  }
+];
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [properties, setProperties] = useState(sampleProperties);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+  const handleLike = (propertyId: string) => {
+    setProperties(prev => 
+      prev.map(property => 
+        property.id === propertyId 
+          ? { ...property, isLiked: !property.isLiked }
+          : property
+      )
+    );
+  };
+
+  const handleContact = (propertyId: string) => {
+    console.log('Contacting for property:', propertyId);
+    // Add contact functionality here
+  };
+
+  return (
+    <Box sx={{ minHeight: '100vh', backgroundColor: '#ffffff' }}>
+      {/* Navigation */}
+      <NavBar />
+      
+      {/* Hero Section */}
+      <HeroSection />
+      
+      {/* Filter Bar */}
+      <FilterBar />
+      
+      {/* Properties Section */}
+      <Container maxWidth="lg" sx={{ py: 4 }}>
+        <Box sx={{ mb: 4 }}>
+          <Typography 
+            variant="h4" 
+            component="h2" 
+            sx={{ 
+              fontWeight: 'bold',
+              color: '#1f2937',
+              mb: 1
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+            Featured Properties
+          </Typography>
+          <Typography 
+            variant="body1" 
+            sx={{ 
+              color: '#6b7280',
+              mb: 3
+            }}
+          >
+            Discover your perfect rental home from our curated selection
+          </Typography>
+        </Box>
+
+        {/* Property Grid */}
+        <Box sx={{ 
+          display: 'grid', 
+          gridTemplateColumns: { 
+            xs: '1fr', 
+            sm: 'repeat(2, 1fr)', 
+            lg: 'repeat(3, 1fr)' 
+          },
+          gap: 3
+        }}>
+          {properties.map((property) => (
+            <PropertyCard
+              key={property.id}
+              property={property}
+              onLike={handleLike}
+              onContact={handleContact}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          ))}
+        </Box>
+
+        {/* Load More Section */}
+        <Box sx={{ textAlign: 'center', mt: 6 }}>
+          <Typography variant="body1" sx={{ color: '#6b7280', mb: 2 }}>
+            Showing {properties.length} of 1000+ properties
+          </Typography>
+        </Box>
+      </Container>
+    </Box>
   );
 }
+  
