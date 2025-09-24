@@ -18,7 +18,11 @@ const sampleProperties = [
     bhk: '2 BHK',
     bathrooms: 2,
     furnishing: 'Fully Furnished',
-    images: ['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400'],
+    images: [
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400',
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400',
+      'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400'
+    ],
     amenities: ['Parking', 'Gym', 'Security', 'Wifi', 'Swimming Pool'],
     availability: 'Immediate',
     owner: {
@@ -36,7 +40,11 @@ const sampleProperties = [
     bhk: '3 BHK',
     bathrooms: 3,
     furnishing: 'Semi Furnished',
-    images: ['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400'],
+    images: [
+      'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400',
+      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400'
+    ],
     amenities: ['Parking', 'Garden', 'Security', 'Power Backup'],
     availability: 'Within 15 days',
     owner: {
@@ -54,7 +62,10 @@ const sampleProperties = [
     bhk: '1 BHK',
     bathrooms: 1,
     furnishing: 'Fully Furnished',
-    images: ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400'],
+    images: [
+      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400'
+    ],
     amenities: ['Parking', 'Gym', 'Wifi', 'Lift'],
     availability: 'Immediate',
     owner: {
@@ -116,6 +127,78 @@ const sampleProperties = [
       verified: true
     },
     isLiked: true
+  },
+  {
+    id: '7',
+    title: 'Premium 4BHK Penthouse in Whitefield',
+    price: 65000,
+    location: 'Whitefield, Bangalore',
+    area: '1800 sq ft',
+    bhk: '4 BHK',
+    bathrooms: 4,
+    furnishing: 'Fully Furnished',
+    images: ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400'],
+    amenities: ['Parking', 'Gym', 'Swimming Pool', 'Security', 'Club House', 'Lift'],
+    availability: 'Within 15 days',
+    owner: {
+      name: 'Arjun Reddy',
+      verified: true
+    },
+    isLiked: true
+  },
+  {
+    id: '8',
+    title: 'Premium 4BHK Penthouse in Whitefield',
+    price: 65000,
+    location: 'Whitefield, Bangalore',
+    area: '1800 sq ft',
+    bhk: '4 BHK',
+    bathrooms: 4,
+    furnishing: 'Fully Furnished',
+    images: ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400'],
+    amenities: ['Parking', 'Gym', 'Swimming Pool', 'Security', 'Club House', 'Lift'],
+    availability: 'Within 15 days',
+    owner: {
+      name: 'Arjun Reddy',
+      verified: true
+    },
+    isLiked: true
+  },
+  {
+    id: '9',
+    title: 'Premium 4BHK Penthouse in Whitefield',
+    price: 65000,
+    location: 'Whitefield, Bangalore',
+    area: '1800 sq ft',
+    bhk: '4 BHK',
+    bathrooms: 4,
+    furnishing: 'Fully Furnished',
+    images: ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400'],
+    amenities: ['Parking', 'Gym', 'Swimming Pool', 'Security', 'Club House', 'Lift'],
+    availability: 'Within 15 days',
+    owner: {
+      name: 'Arjun Reddy',
+      verified: true
+    },
+    isLiked: true
+  },
+  {
+    id: '10',
+    title: 'Premium 4BHK Penthouse in Whitefield',
+    price: 65000,
+    location: 'Whitefield, Bangalore',
+    area: '1800 sq ft',
+    bhk: '4 BHK',
+    bathrooms: 4,
+    furnishing: 'Fully Furnished',
+    images: ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400'],
+    amenities: ['Parking', 'Gym', 'Swimming Pool', 'Security', 'Club House', 'Lift'],
+    availability: 'Within 15 days',
+    owner: {
+      name: 'Arjun Reddy',
+      verified: true
+    },
+    isLiked: true
   }
 ];
 
@@ -149,7 +232,7 @@ export default function Home() {
       <FilterBar />
       
       {/* Properties Section */}
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container maxWidth="lg" sx={{ py: 4}}>
         <Box sx={{ mb: 4 }}>
           <Typography 
             variant="h4" 
@@ -176,12 +259,12 @@ export default function Home() {
         {/* Property Grid */}
         <Box sx={{ 
           display: 'grid', 
-          gridTemplateColumns: { 
-            xs: '1fr', 
-            sm: 'repeat(2, 1fr)', 
-            lg: 'repeat(3, 1fr)' 
-          },
-          gap: 3
+          gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+          gap: 2, // Equal vertical and horizontal spacing (16px)
+          rowGap: 2, // Explicit vertical spacing
+          columnGap: 2, // Explicit horizontal spacing
+          justifyContent: 'center',
+          alignItems: 'start'
         }}>
           {properties.map((property) => (
             <PropertyCard
