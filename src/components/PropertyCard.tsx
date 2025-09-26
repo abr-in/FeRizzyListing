@@ -56,12 +56,14 @@ interface PropertyCardProps {
   };
   onLike?: (propertyId: string) => void;
   onContact?: (propertyId: string) => void;
+  onCardClick?: (propertyId: string) => void;
 }
 
 const PropertyCard: React.FC<PropertyCardProps> = ({
   property,
   onLike,
   onContact,
+  onCardClick,
 }) => {
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
   const [expanded, setExpanded] = React.useState(false);
@@ -73,7 +75,8 @@ const PropertyCard: React.FC<PropertyCardProps> = ({
     Security: <Security fontSize="small" />,
   };
 
-  const handleLike = () => {
+  const handleLike = (event: React.MouseEvent) => {
+    event.stopPropagation();
     if (onLike) {
       onLike(property.id);
     }
@@ -85,13 +88,21 @@ const PropertyCard: React.FC<PropertyCardProps> = ({
     }
   };
 
-  const nextImage = () => {
+  const handleCardClick = () => {
+    if (onCardClick) {
+      onCardClick(property.id);
+    }
+  };
+
+  const nextImage = (event: React.MouseEvent) => {
+    event.stopPropagation();
     setCurrentImageIndex((prev) =>
       prev === property.images.length - 1 ? 0 : prev + 1
     );
   };
 
-  const prevImage = () => {
+  const prevImage = (event: React.MouseEvent) => {
+    event.stopPropagation();
     setCurrentImageIndex((prev) =>
       prev === 0 ? property.images.length - 1 : prev - 1
     );
@@ -100,12 +111,14 @@ const PropertyCard: React.FC<PropertyCardProps> = ({
   return (
     <Box sx={{ width: 160, height: 280 }}>
       <Card
+        onClick={handleCardClick}
         sx={{
           width: "100%",
           height: "100%",
           borderRadius: 2,
           boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
           transition: "all 0.3s ease",
+          cursor: "pointer",
           "&:hover": {
             boxShadow: "0 8px 25px rgba(0,0,0,0.15)",
             transform: "translateY(-2px)",

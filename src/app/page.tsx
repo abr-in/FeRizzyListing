@@ -23,6 +23,11 @@ export default function Home() {
     // Add contact functionality here
   };
 
+  const handleCardClick = (propertyId: string) => {
+    // Open property details in a new tab
+    window.open(`/property/${propertyId}`, '_blank');
+  };
+
   const handlePageChange = (page: number) => {
     fetchProperties(page);
     // Scroll to properties section when page changes
@@ -117,6 +122,7 @@ export default function Home() {
                     property={property}
                     onLike={handleLike}
                     onContact={handleContact}
+                    onCardClick={handleCardClick}
                   />
                 ))
               )}
